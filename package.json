@@ -1,0 +1,11 @@
+{
+  "name": "open-source-life",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "sync": "node sync.mjs"
+  },
+  "devDependencies": {
+    "playwright-core": "1.66.0"
+  }
+}

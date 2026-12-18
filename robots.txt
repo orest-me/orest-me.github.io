@@ -1,4 +1,0 @@
-User-agent: *
-Disallow:
-
-Sitemap: https://orest.me/sitemap.xml

@@ -1,0 +1,141 @@
+{
+  "week": "2026-w51",
+  "sources": [
+    {
+      "name": "Toggl",
+      "metric": "study",
+      "import": "toggl",
+      "project": "Education",
+      "prefix": "Study ",
+      "title": "Study",
+      "records": [
+        {
+          "day": 1,
+          "time": "07:41",
+          "title": "Study",
+          "durationSeconds": 5815
+        },
+        {
+          "day": 1,
+          "time": "11:41",
+          "title": "Study",
+          "durationSeconds": 1521
+        },
+        {
+          "day": 1,
+          "time": "12:14",
+          "title": "Study",
+          "durationSeconds": 1020
+        },
+        {
+          "day": 1,
+          "time": "12:34",
+          "title": "Study",
+          "durationSeconds": 2472
+        },
+        {
+          "day": 1,
+          "time": "13:18",
+          "title": "Study",
+          "durationSeconds": 2482
+        },
+        {
+          "day": 1,
+          "time": "14:13",
+          "title": "Study",
+          "durationSeconds": 5152
+        },
+        {
+          "day": 1,
+          "time": "16:07",
+          "title": "Study",
+          "durationSeconds": 4
+        },
+        {
+          "day": 1,
+          "time": "16:12",
+          "title": "Study",
+          "durationSeconds": 3361
+        }
+      ]
+    },
+    {
+      "name": "Obsidian review",
+      "metric": "interruptions",
+      "import": "review",
+      "records": [
+        {
+          "day": 1,
+          "title": "No ideas to review",
+          "text": "Well today I have no any ideas about how to improve my efficiency system. So that's even easier. \nLooks like I don't need to review anything. \n\n\nBut I can say exactly that not going to Messengers not going to any tasks before I reached the goal of education is very effective.",
+          "time": "19:25",
+          "inferred": 0
+        }
+      ]
+    },
+    {
+      "name": "Notes · Obsidian",
+      "import": "notes",
+      "records": [
+        {
+          "day": 1,
+          "title": "Boredom",
+          "text": "Became bored. After 37 minutes of focus",
+          "time": "08:18"
+        },
+        {
+          "day": 1,
+          "title": "Motivation",
+          "text": "I feel that the rule that I can do anything interesting before I finished my study goal, works even as motivation to study more to finish faster.",
+          "time": "08:41"
+        },
+        {
+          "day": 1,
+          "title": "Fatigue",
+          "text": "Already tired. Scared about that I need to \"waste\" 5 hours. I need to try to change my mind into not \"waste\" mindset. Like I'm not have to study, I get to study.",
+          "time": "09:00"
+        },
+        {
+          "day": 1,
+          "title": "Messages",
+          "text": "Decided to don't go to messengers or seeing any orher task, until I will",
+          "time": "14:03"
+        },
+        {
+          "day": 1,
+          "title": "Taking a break",
+          "text": "Just finished another one session but I'm not sure what to do now now I'm just too tired to start right now another one session. But in the same time I have no idea what to do now: to rest or what? \n\nBut to the be honest the results now are very well because I have never accomplished this time of studying so early on day. So maybe that's the result that I home all day.",
+          "time": "15:42"
+        },
+        {
+          "day": 1,
+          "title": "Possible explanations",
+          "text": "Today is the best result of all time. Maybe that's because three days of rest from any studying. Maybe because of hypothesis. I'm not sure.",
+          "time": "17:08"
+        }
+      ],
+      "summary": "count"
+    },
+    {
+      "name": "Sleep · o-OS",
+      "import": "sleep",
+      "records": [
+        {
+          "day": 1,
+          "end": "04:54",
+          "durationMinutes": 270,
+          "title": "Sleep",
+          "text": "Mi Fitness estimate from o-OS. The interval ends at the recorded wake time."
+        },
+        {
+          "day": 1,
+          "end": "11:37",
+          "durationMinutes": 102,
+          "title": "Sleep",
+          "text": "Mi Fitness estimate from o-OS. The interval ends at the recorded wake time."
+        }
+      ],
+      "summary": "duration"
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "site": "https://orest.me/",
+  "repository": "https://github.com/orest-me/orest-me.github.io",
+  "author": "Orest",
+  "email": "orest@orest.me",
+  "days": [
+    "Mon",
+    "Tue",
+    "Wed",
+    "Thu",
+    "Fri",
+    "Sat",
+    "Sun"
+  ],
+  "updatedAt": "2026-12-14T17:01:22.567Z",
+  "timeZone": "Europe/Moscow",
+  "measures": {
+    "study": {
+      "name": "Net study time",
+      "unit": "s",
+      "summary": "sum"
+    },
+    "interruptions": {
+      "name": "Task switches",
+      "unit": "",
+      "summary": "sum"
+    }
+  },
+  "weeks": {
+    "2026-w51": {
+      "observations": "assets/records/2026-w51.json",
+      "title": "Deferred Optimization",
+      "hypothesis": "If I write down ideas for improving my study routine and wait until evening to evaluate them, I will study for at least six hours each day from Monday through Saturday.",
+      "background": "On December 11, I studied for 17 minutes. Later that day, I spent 7 hours and 31 minutes working on my personal productivity system. I didn’t return to the lesson.\n\nI suspect that evaluating new ideas during a lesson makes it harder to resume the exercise.",
+      "method": "When I think of a way to improve my study routine, I will write one sentence within 15 seconds and resume the same exercise. Before heading out, I will note the next step in the exercise.\n\nI will review the ideas for up to 15 minutes every evening, even if I miss the daily target. I will act on an idea only after the review and six hours of study.",
+      "measurement": "I will use Toggl to time lessons, practice and error review. I will calculate daily totals in Moscow time without rounding. My goal is six hours a day from Monday through Saturday and zero on Sunday.\n\nI will count one task switch each time I delay or interrupt study to pursue an idea.",
+      "metrics": [
+        {
+          "key": "study",
+          "dailyTarget": [21600, 21600, 21600, 21600, 21600, 21600, 0],
+          "values": [21827, null, null, null, null, null, null],
+          "baseline": [
+            [13719, 17359, 17794, 13129, 16458, 0, null],
+            [12494, 4868, 0, 0, 0, 0, null],
+            [1898, 22125, 22602, 21758, 22656, 22122, null],
+            [15020, 21720, 18006, 17127, 1053, 4726, null]
+          ]
+        },
+        {
+          "key": "interruptions",
+          "values": [0, null, null, null, null, null, null]
+        }
+      ],
+      "reviewPlan": "On December 19, I will compare each day’s study time with the target and review how consistently I followed the rule.\n\nIf I followed the rule and reached 6/6, I will repeat the test. If I followed it and fell short, I will investigate the main reason. If I often skipped it, I will simplify the rule and retest.",
+      "limitations": "I have no previous counts of task switches. Fatigue, task difficulty and other commitments may also affect study time. One week cannot establish what caused a change."
+    }
+  }
+}

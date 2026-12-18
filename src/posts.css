@@ -1,0 +1,51 @@
+/* Weekly PNG. Keep the title beside the plots and the exact readings below. */
+body { --control: 36px; padding: 32px 56px; justify-content: center }
+.sheet {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+  gap: 32px 56px;
+}
+.period { font-size: 19px; column-gap: 12px }
+#week-label { text-transform: lowercase }
+.week-id:not(:hover) { padding: 0 }
+.week-id { font-size: 18px }
+.week-id span { padding-inline: 12px }
+h1 { margin-top: 26px; font-size: 60px; font-weight: 580; letter-spacing: -.02em; line-height: 1.09 }
+.prediction { margin-top: 26px; font-size: 28px; line-height: 1.35; text-wrap: balance }
+
+.cards { display: grid; gap: 16px }
+.cards:has(> :nth-child(4)) { grid-template-columns: 1fr 1fr }
+.card { gap: 16px 32px; padding: 18px 24px; border-radius: 24px; align-content: center }
+.card figcaption { row-gap: 2px }
+.card-title { font-size: 22px }
+.result { font-size: 46px }
+.target strong { font-size: 27px }
+.chart { --base-height: 56px; margin-top: 0; font-size: 16px }
+.chart .day b { display: none }
+.card:only-child { grid-template-columns: 1fr; padding: 32px; gap: 32px }
+.card:only-child .chart { --base-height: 155px; font-size: 18px }
+.card:only-child .result { font-size: 72px }
+.card:only-child .card-title { font-size: 28px }
+.card:only-child .target strong { font-size: 40px }
+
+table {
+  grid-column: 1 / -1;
+  border-spacing: 0;
+  font-variant-numeric: tabular-nums;
+  font-size: 18px;
+  line-height: 1.2;
+  text-align: left;
+  color: var(--text);
+}
+th, td { padding: 8px 10px }
+th { font-weight: 590 }
+thead th { padding-block: 10px; background: var(--surface) }
+thead th:first-child { border-radius: 12px 0 0 12px }
+thead th:last-child { border-radius: 0 12px 12px 0 }
+thead [data-chart] { color: var(--violet) }
+thead [data-chart="line"] { color: var(--teal) }
+thead [data-chart]:nth-child(2) { color: var(--primary) }
+tbody th { display: grid; grid-template-columns: minmax(40px, max-content) auto; gap: 8px; align-items: baseline; color: var(--ink); white-space: nowrap }
+small { font-size: 15px; font-weight: 420; color: var(--muted) }
+td small { margin-left: 4px }

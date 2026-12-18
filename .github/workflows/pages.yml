@@ -1,0 +1,66 @@
+name: Pages
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency: pages
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - run: npm ci --ignore-scripts && node --test && node build.mjs
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist
+      - uses: actions/upload-artifact@v7
+        with:
+          name: post-images
+          path: dist/posts/*.png
+          retention-days: 1
+          if-no-files-found: error
+  images:
+    needs: build
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with:
+          name: post-images
+          path: ${{ runner.temp }}/posts
+      - name: Save changed PNGs without writing to main
+        run: |
+          git fetch --depth=1 origin main
+          [ "$(git rev-parse FETCH_HEAD)" = "$GITHUB_SHA" ] || exit 0
+          if git ls-remote --exit-code origin refs/heads/post-images; then
+            git fetch --depth=1 origin post-images
+            git switch --detach FETCH_HEAD
+          else
+            git switch --orphan post-images
+          fi
+          rm -f ????-w??.png
+          cp "$RUNNER_TEMP"/posts/*.png .
+          git add -A -- '*.png'
+          git diff --cached --quiet && exit 0
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m "Images for $GITHUB_SHA"
+          git push origin HEAD:refs/heads/post-images
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment: github-pages
+    steps:
+      - uses: actions/deploy-pages@v5
