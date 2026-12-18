@@ -18,8 +18,8 @@ const symbols = read('assets/material-symbols.svg')
 
 // The renderer has no imports. Put it in the same inline module as its only
 // browser consumer, escaping closing tags inside the renderer's HTML strings.
-const script = read('src/dashboard.js')
-  .replace(/^import .* from '\.\/render\.js';/, () => read('src/render.js'))
+const script = (read('src/dashboard.js')
+  .replace(/^import .* from '\.\/render\.js';/, () => read('src/render.js')) + '\n' + read('src/analytics.js'))
   .replace(/<\/script/gi, '<\\/script');
 
 const layout = read('src/layout.html').replace(/{{icon:(\w+)}}/g, (_, name) => icon(name));

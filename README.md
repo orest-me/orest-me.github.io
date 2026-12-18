@@ -51,7 +51,7 @@ Open the file locally to read the saved measurements, search the archive or insp
 
 ## Reproduce the site
 
-Use Node.js 24, Google Chrome and the `zip` and `unzip` commands. The build uses Playwright Core to render PNGs. The published site needs no server code or external scripts.
+Use Node.js 24, Google Chrome and the `zip` and `unzip` commands. The build uses Playwright Core to render PNGs. The published site needs no server code. Google Analytics and Yandex Metrica load only on the public hostname; local previews and saved offline copies do not load analytics.
 
 ```sh
 npm ci --ignore-scripts
@@ -60,7 +60,11 @@ node build.mjs
 python3 -m http.server 8642 --bind 127.0.0.1 --directory dist
 ```
 
-Open [the local dashboard](http://127.0.0.1:8642/). Rebuild after edits. The builder replaces `dist/` with static HTML, assets, `data.json` and an `llms.txt` index. A browser checks the published data every five minutes and keeps its last valid view if a request fails.
+Open [the local dashboard](http://127.0.0.1:8642/). Rebuild after edits. The builder replaces `dist/` with static HTML, assets, `data.json`, `robots.txt`, `sitemap.xml` and an `llms.txt` index. A browser checks the published data every five minutes and keeps its last valid view if a request fails.
+
+## Search and analytics
+
+The existing Google Search Console domain property and Yandex Webmaster site already verify `orest.me`, so no extra verification meta tags are required. `src/analytics.js` uses Google Analytics `G-BV6213GEFQ` and Yandex Metrica `99514998`. The generated sitemap lists the homepage, published hypotheses and baseline pages.
 
 ## Weekly images
 

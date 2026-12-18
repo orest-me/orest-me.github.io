@@ -1,6 +1,6 @@
 import { copyFileSync, cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { dataFile, journal, render, siteName } from './src/render.js';
+import { dataFile, escape, journal, render, siteName } from './src/render.js';
 import { writeWeekZip } from './src/downloads.mjs';
 import { pageHTML } from './src/page.mjs';
 import { makePosts } from './src/posts.mjs';
@@ -32,6 +32,11 @@ for (const page of pages) {
   mkdirSync(path, {recursive:true});
   writeFileSync(path + '/index.html', pageHTML(book.data, page));
 }
+writeFileSync('dist/robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${site}sitemap.xml\n`);
+writeFileSync('dist/sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n' +
+  '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
+  pages.map(({id}) => `  <url><loc>${escape(site + (id ? id + '/' : ''))}</loc></url>`).join('\n') +
+  '\n</urlset>\n');
 writeFileSync('dist/llms.txt', [
   '# ' + siteName + ' by ' + author, '',
   '> One personal experiment per ISO week. The results describe one person and cannot establish causation.', '',

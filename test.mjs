@@ -81,6 +81,34 @@ async function preview(t, week = '') {
   return page;
 }
 
+test('analytics loads the existing counters only on the public site', async t => {
+  const browser = await chromium.launch({channel:'chrome'});
+  t.after(() => browser.close());
+  const page = await browser.newPage();
+  const book = journal(data);
+  const html = pageHTML(data, {id:'', ...render(book)});
+  const requests = [];
+  await page.route('https://orest.me/**', route => {
+    const {pathname} = new URL(route.request().url());
+    if (pathname === '/') return route.fulfill({contentType:'text/html', body:html});
+    if (pathname === '/data.json') return route.fulfill({json:data});
+    return route.abort();
+  });
+  for (const pattern of ['https://www.googletagmanager.com/**', 'https://mc.yandex.ru/**'])
+    await page.route(pattern, route => {
+      requests.push(route.request().url());
+      return route.fulfill({contentType:'text/javascript', body:''});
+    });
+  await page.goto('https://orest.me/');
+  await page.waitForFunction(() => window.dataLayer?.length >= 2 && window.ym?.a?.length === 1);
+  assert.ok(await page.evaluate(() =>
+    window.dataLayer.some(args => args[0] === 'config' && args[1] === 'G-BV6213GEFQ')));
+  assert.ok(await page.evaluate(() =>
+    window.ym.a.some(args => args[0] === 99514998 && args[1] === 'init')));
+  assert.ok(requests.some(url => url.includes('googletagmanager.com/gtag/js?id=G-BV6213GEFQ')));
+  assert.ok(requests.some(url => url === 'https://mc.yandex.ru/metrika/tag.js'));
+});
+
 test('article sections split at blank lines, preserving single breaks and escaping text', () => {
   const week = {...fixture, method:'First step.\nStill here.\n\nSecond <step>.', discussion:'One.\r\n\r\nTwo.'};
   const {article} = render(journal({...data, weeks:{[recordedWeek]:week}}), recordedWeek);
